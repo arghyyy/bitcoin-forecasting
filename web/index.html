@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Prediksi Bitcoin</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>Dashboard Prediksi Bitcoin</h1>
+            <p class="subtitle">peramalan harga bitcoin 14 hari kedepan.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="metrics" aria-label="Ringkasan performa model">
+            <div class="metric-card">
+                <span class="metric-label">MAE</span>
+                <span class="metric-value" id="metric-mae">–</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">RMSE</span>
+                <span class="metric-value" id="metric-rmse">–</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">MAPE</span>
+                <span class="metric-value" id="metric-mape">–</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Terakhir Diperbarui</span>
+                <span class="metric-value" id="metric-updated">–</span>
+            </div>
+        </section>
+
+        <section class="chart-section" aria-label="Grafik harga">
+            <div class="section-header">
+                <h2>Harga Aktual vs Prediksi</h2>
+                <div class="section-actions">
+                    <label class="currency-select" aria-label="Pilih mata uang">
+                        <span>Mata Uang:</span>
+                        <select id="currency-selector">
+                            <option value="USD" selected>USD</option>
+                            <option value="IDR">IDR</option>
+                            <option value="GBP">GBP</option>
+                        </select>
+                    </label>
+                    <label class="toggle">
+                        <input type="checkbox" id="toggle-forecast" checked>
+                        <span>Perlihatkan Prediksi</span>
+                    </label>
+                </div>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="price-chart" aria-label="Grafik harga Bitcoin"></canvas>
+            </div>
+        </section>
+
+        <section class="table-section" aria-label="Tabel prediksi harga">
+            <div class="section-header">
+                <h2 id="forecast-section-title">Prediksi Close Price 14 Hari</h2>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Tanggal</th>
+                            <th scope="col" id="forecast-price-header">Harga Prediksi</th>
+                            <th scope="col">Perubahan %</th>
+                        </tr>
+                    </thead>
+                    <tbody id="forecast-table">
+                        <tr><td colspan="3">Data belum tersedia.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="downloads" aria-label="Unduh data">
+            <div class="section-header">
+                <h2>Unduh Data</h2>
+            </div>
+            <div class="download-actions">
+                <button type="button" class="download-btn" id="download-raw">Dataset Asli (CSV)</button>
+                <button type="button" class="download-btn" id="download-forecast">Prediksi 14 Hari (CSV)</button>
+                <button type="button" class="download-btn" id="download-combined">Aktual + Prediksi 14 Hari (CSV)</button>
+            </div>
+        </section>
+
+        <section class="notes" aria-label="Catatan">
+            <h2>Catatan</h2>
+            <ul>
+                <li>Halaman ini dapat terhubung ke file <code>predictions.json</code> yang dihasilkan dari skrip Python untuk menampilkan data terkini.</li>
+                <li>Gunakan tombol toggle untuk menampilkan atau menyembunyikan garis prediksi pada grafik.</li>
+                <li>Anda dapat menyesuaikan warna, tipografi, atau menambahkan komponen lain sesuai kebutuhan.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>&copy; <span id="footer-year"></span> Prediksi Bitcoin Ini Dibuat menggunakan TensorFlow.</small>
+        </div>
+    </footer>
+</body>
+</html>
